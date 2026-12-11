@@ -1,0 +1,15 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Reel {
+  id               Int     @id @default(autoincrement())
+  url              String  @unique
+  author           String?
+  extractedContent Json
+}
